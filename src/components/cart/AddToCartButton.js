@@ -20,7 +20,7 @@ export default function AddToCartButton({ product }) {
    */
   const handleAddToCart = () => {
     // If component is rendered client side.
-    if (process.browser) {
+    if (typeof window !== "undefined") {
       let existingCart = localStorage.getItem("woo-next-cart");
 
       // If cart has item(s) already, update existing or add new item.

@@ -1,9 +1,8 @@
 module.exports = {
   plugins: [
-    "tailwindcss",
+    "@tailwindcss/postcss",
     "postcss-flexbugs-fixes",
     "postcss-100vh-fix",
-    "postcss-hover-media-feature",
     [
       "postcss-preset-env",
       {

@@ -1,7 +1,7 @@
 import Header from "./Header";
 import Footer from "./Footer";
 import { AppProvider } from "@context/AppContext";
-import { ApolloProvider } from "@apollo/client";
+import { ApolloProvider } from "@apollo/client/react";
 // APOLLO REACT HOOKS
 import client from "../ApolloClient";
 
