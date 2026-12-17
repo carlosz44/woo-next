@@ -12,9 +12,15 @@ export default function Categories({ productCategories }) {
 }
 
 export async function getStaticProps() {
-  const { data } = await client.query({
-    query: GET_CATEGORIES_QUERY,
-  });
+  let data;
+  try {
+    ({ data } = await client.query({
+      query: GET_CATEGORIES_QUERY,
+    }));
+  } catch (error) {
+    // Backend unavailable: render an empty list and retry on the next request.
+    console.warn("Could not fetch categories:", error.message);
+  }
 
   return {
     props: {
