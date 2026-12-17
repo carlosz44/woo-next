@@ -1,5 +1,8 @@
 module.exports = {
   images: {
-    domains: ["test.panuts.com"],
+    remotePatterns: [
+      { protocol: "http", hostname: "test.panuts.com" },
+      { protocol: "https", hostname: "test.panuts.com" },
+    ],
   },
 };

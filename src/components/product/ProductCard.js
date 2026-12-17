@@ -10,8 +10,8 @@ export default function ProductCard({ product }) {
         <Link
           as={`/product/${product.slug}`}
           href={`/product?slug=${product.slug}-${product.databaseId}`}
+          className="text-center space-y-4"
         >
-          <a className="text-center space-y-4">
             {product.image ? (
               <Image
                 src={product.image.sourceUrl}
@@ -27,7 +27,6 @@ export default function ProductCard({ product }) {
             <h3 className="text-base font-text uppercase leading-5 text-gray-900">
               {product.name}
             </h3>
-          </a>
         </Link>
         <span>{product.averageRating} de 5 estrellas</span>
         <span className="line-through">

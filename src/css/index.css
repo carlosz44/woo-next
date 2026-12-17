@@ -1,8 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+@theme {
+  --font-*: initial;
+  --font-main: Roboto;
+  --font-titles: Oswald;
+
+  --color-main: #9e2126;
+}
+
+/*
+  Tailwind v4 changed the default border color to currentColor.
+  Keep the v2/v3 default (gray-200) so existing borders look the same.
+*/
 @layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
   body {
     @apply font-main;
   }

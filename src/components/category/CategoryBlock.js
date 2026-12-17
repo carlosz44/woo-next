@@ -4,7 +4,6 @@ export default function CategoryBlock({ category }) {
   return (
     <div className="product mb-5">
       <Link href={`/product-category/${category.slug}`}>
-        <a>
           {/* <img
             className="object-cover h-40 md:h-64"
             src={category?.image?.sourceUrl ? category.image.sourceUrl : ""}
@@ -15,7 +14,6 @@ export default function CategoryBlock({ category }) {
             <h3 className="text-lg font-medium">{category.name}</h3>
             <span className="shop-now text-sm">Ver más</span>
           </div>
-        </a>
       </Link>
     </div>
   );

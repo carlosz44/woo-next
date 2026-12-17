@@ -37,7 +37,7 @@ export default function CartItemsContainer() {
             {/*Clear entire cart*/}
             {/* <div className="clear-cart text-right">
               <button
-                className="px-4 py-1 bg-gray-500 text-white rounded-sm w-auto"
+                className="px-4 py-1 bg-gray-500 text-white rounded-xs w-auto"
                 onClick={(event) => handleClearCart(event)}
                 disabled={clearCartProcessing}
               >
@@ -108,7 +108,7 @@ export default function CartItemsContainer() {
                   </tbody>
                 </table>
                 <Link href="/checkout">
-                  <button className="bg-main text-white px-5 py-3 rounded-sm w-auto xl:w-full">
+                  <button className="bg-main text-white px-5 py-3 rounded-xs w-auto xl:w-full">
                     <span className="woo-next-cart-checkout-txt">
                       Iniciar Checkout
                     </span>
@@ -133,7 +133,7 @@ export default function CartItemsContainer() {
         <div className="container mx-auto my-32 px-4 xl:px-0">
           <h2 className="text-2xl mb-5">No tienes artículos en el carrito</h2>
           <Link href="/">
-            <button className="bg-main text-white px-5 py-3 rounded-sm">
+            <button className="bg-main text-white px-5 py-3 rounded-xs">
               <span className="woo-next-cart-checkout-txt">Ir al inicio</span>
               <i className="fas fa-long-arrow-alt-right" />
             </button>

@@ -11,7 +11,7 @@ export default function Header() {
 
   return (
     <header className="bg-green-600">
-      <div className="flex flex-wrap items-center justify-between lg:container px-4 py-6 mx-auto md:flex-no-wrap md:px-6">
+      <div className="flex flex-wrap items-center justify-between lg:container px-4 py-6 mx-auto md:flex-nowrap md:px-6">
         <div className="flex items-center">
           <Image
             src="/tailwind-logo.svg"
@@ -21,13 +21,16 @@ export default function Header() {
             alt="Tailwind CSS logo"
           />
 
-          <Link href="/">
-            <a className="text-lg md:text-xl font-bold ml-3 text-white">WOO!</a>
+          <Link
+            href="/"
+            className="text-lg md:text-xl font-bold ml-3 text-white"
+          >
+            WOO!
           </Link>
         </div>
 
         <button
-          className="flex items-center px-3 py-2 text-white border border-white rounded md:hidden"
+          className="flex items-center px-3 py-2 text-white border border-white rounded-sm md:hidden"
           onClick={() => setMobileMenuIsOpen(!mobileMenuIsOpen)}
         >
           <svg
@@ -51,8 +54,8 @@ export default function Header() {
             { title: "Acerca de", route: "/about" },
           ].map(({ route, title }) => (
             <li className="mt-3 md:mt-0 md:ml-6" key={title}>
-              <Link href={route}>
-                <a className="block text-white">{title}</a>
+              <Link href={route} className="block text-white">
+                {title}
               </Link>
             </li>
           ))}

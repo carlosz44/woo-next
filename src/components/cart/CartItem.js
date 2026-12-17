@@ -6,7 +6,7 @@ export default function CartItem({ item, setCart, handleRemoveProductClick }) {
   const [productCount, setProductCount] = useState(item.qty);
 
   const handleQtyChange = (event, cartKey) => {
-    if (process.browser) {
+    if (typeof window !== "undefined") {
       event.stopPropagation();
 
       // If the previous update cart mutation request is still processing, then return.

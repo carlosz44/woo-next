@@ -11,8 +11,10 @@ export default function CartIcon() {
     null !== cart && Object.keys(cart).length ? cart.totalProductsPrice : "";
 
   return (
-    <Link href="/cart">
-      <a className="block mt-4 lg:inline-block lg:mt-0 text-black hover:text-black mr-10">
+    <Link
+      href="/cart"
+      className="block mt-4 lg:inline-block lg:mt-0 text-black hover:text-black mr-10"
+    >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           className="hidden lg:block m-auto"
@@ -32,7 +34,6 @@ export default function CartIcon() {
         Carrito
         {productsCount ? <span>({productsCount})</span> : ""}
         {totalPrice ? <span>{totalPrice}</span> : ""}
-      </a>
     </Link>
   );
 }

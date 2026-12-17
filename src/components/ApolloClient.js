@@ -1,9 +1,8 @@
-import fetch from "node-fetch";
 import {
   ApolloClient,
   ApolloLink,
   InMemoryCache,
-  createHttpLink,
+  HttpLink,
 } from "@apollo/client";
 import clientConfig from "../../client-config";
 
@@ -15,7 +14,7 @@ import clientConfig from "../../client-config";
 //   /**
 //    * If session data exist in local storage, set value as session header.
 //    */
-//   const session = process.browser ? localStorage.getItem("woo-session") : null;
+//   const session = typeof window !== "undefined" ? localStorage.getItem("woo-session") : null;
 
 //   if (session) {
 //     operation.setContext(({ headers = {} }) => ({
@@ -61,9 +60,9 @@ import clientConfig from "../../client-config";
 
 // Apollo GraphQL client.
 const client = new ApolloClient({
-  link: createHttpLink({
+  // Uses the built-in fetch available in Node.js 18+ and the browser.
+  link: new HttpLink({
     uri: clientConfig.graphqlUrl,
-    fetch: fetch,
   }),
 
   cache: new InMemoryCache(),
