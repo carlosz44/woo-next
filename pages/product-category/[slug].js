@@ -26,24 +26,37 @@ export async function getStaticProps(context) {
     params: { slug },
   } = context;
 
-  const { data } = await client.query({
-    query: PRODUCT_BY_CATEGORY_ID,
-    variables: { slug },
-  });
+  let data;
+  try {
+    ({ data } = await client.query({
+      query: PRODUCT_BY_CATEGORY_ID,
+      variables: { slug },
+    }));
+  } catch (error) {
+    // Backend unavailable: render an empty category and retry on the next request.
+    console.warn(`Could not fetch category "${slug}":`, error.message);
+  }
 
   return {
     props: {
       categoryName: data?.productCategory?.name || "",
-      products: data?.productCategory?.products?.edges || "nada maestro",
+      products: data?.productCategory?.products?.edges || [],
     },
     revalidate: 1,
   };
 }
 
 export async function getStaticPaths() {
-  const { data } = await client.query({
-    query: GET_CATEGORIES_QUERY,
-  });
+  let data;
+  try {
+    ({ data } = await client.query({
+      query: GET_CATEGORIES_QUERY,
+    }));
+  } catch (error) {
+    // Backend unavailable at build time: pre-render no category pages.
+    // They are generated on first request instead (see `fallback` below).
+    console.warn("Could not fetch categories for static paths:", error.message);
+  }
 
   const pathsData = [];
 
@@ -56,6 +69,8 @@ export async function getStaticPaths() {
 
   return {
     paths: pathsData,
-    fallback: true,
+    // Pages not pre-rendered at build time are rendered on the server on
+    // first request, so visitors never see an empty placeholder page.
+    fallback: "blocking",
   };
 }
